@@ -1,3 +1,23 @@
+> [!IMPORTANT]
+> **This fork is no longer used and is archived.** Web Fragments now depends on the original [`writable-dom`](https://www.npmjs.com/package/writable-dom) package from npm ([marko-js/writable-dom](https://github.com/marko-js/writable-dom)). Please use and contribute to the original project.
+
+## Why this fork existed
+
+[Web Fragments](https://github.com/web-fragments/web-fragments) uses writable-dom to stream a fragment's server-rendered HTML into the page. Fragment scripts must run in reframed, the hidden iframe that isolates each fragment's JavaScript. In the early days, writable-dom needed changes to work with reframed, for example evaluating scripts in the fragment's sandbox (the `reframed-support` branch). We kept those changes in this fork.
+
+As reframed improved, it took over that job by patching the DOM APIs that writable-dom relies on, and the source changes were dropped one by one. In the end, the `build-improvements` branch was upstream `writable-dom` at [dd14cd5](https://github.com/marko-js/writable-dom/commit/dd14cd5) (about v1.0.3) plus three build-only commits, so it could be installed and built from git.
+
+## Why it's no longer needed
+
+Installing from git also had a real cost: every `pnpm install` on CI built this fork from scratch, which took about 1m45s of the 2 minute install step.
+
+In December 2026, Web Fragments switched to `writable-dom` from npm. [web-fragments#256](https://github.com/web-fragments/web-fragments/pull/256) pinned 1.0.3, and [web-fragments#316](https://github.com/web-fragments/web-fragments/pull/316) moved to `^1.0.6`. Newer writable-dom versions needed two small fixes in reframed, and no changes to writable-dom itself. The install step on CI dropped from about 2 minutes to 10–16 seconds ([details](https://github.com/web-fragments/web-fragments/issues/103#issuecomment-7465676709)).
+
+More background: [web-fragments#103](https://github.com/web-fragments/web-fragments/issues/103) and [marko-js/writable-dom#21](https://github.com/marko-js/writable-dom/issues/21).
+
+---
+
+
 <h1 align="center">
   <!-- Logo -->
   <br/>
